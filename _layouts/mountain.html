@@ -11,6 +11,11 @@ layout: default
     <span>›</span>
     <a href="/region/{{ page.doNm | uri_escape }}/">{{ page.doNm }}</a>
     <span>›</span>
+    {% assign c_last = page.sigunguNm | slice: -1 %}<!-- hub-crumb -->
+    {% if page.doNm != "세종" and c_last == "시" or page.doNm != "세종" and c_last == "군" or page.doNm != "세종" and c_last == "구" %}
+    <a href="/region/{{ page.doNm }}/{{ page.sigunguNm | replace: ' ', '-' }}/">{{ page.sigunguNm }}</a>
+    <span>›</span>
+    {% endif %}
     <span>{{ page.mountainName }}</span>
   </nav>
 
